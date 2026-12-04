@@ -1,0 +1,48 @@
+{
+    "version":  "0.2.0",
+    "configurations":  [
+                           {
+                               "name":  "Train ML models",
+                               "type":  "debugpy",
+                               "request":  "launch",
+                               "program":  "${workspaceFolder}/train.py",
+                               "console":  "integratedTerminal"
+                           },
+                           {
+                               "name":  "Launch dashboard",
+                               "type":  "debugpy",
+                               "request":  "launch",
+                               "module":  "streamlit",
+                               "args":  [
+                                            "run",
+                                            "app.py"
+                                        ],
+                               "cwd":  "${workspaceFolder}",
+                               "console":  "integratedTerminal"
+                           },
+                           {
+                               "name":  "Launch FastAPI backend",
+                               "type":  "debugpy",
+                               "request":  "launch",
+                               "module":  "uvicorn",
+                               "args":  [
+                                            "api:app",
+                                            "--host",
+                                            "127.0.0.1",
+                                            "--port",
+                                            "8000"
+                                        ],
+                               "cwd":  "${workspaceFolder}",
+                               "console":  "integratedTerminal"
+                           }
+                       ],
+    "compounds":  [
+                      {
+                          "name":  "Launch presentation (API and GUI)",
+                          "configurations":  [
+                                                 "Launch FastAPI backend",
+                                                 "Launch dashboard"
+                                             ]
+                      }
+                  ]
+}
